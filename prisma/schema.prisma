@@ -1,0 +1,44 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  roleId    Int
+  role      Role     @relation(fields: [roleId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Role {
+  id    Int    @id @default(autoincrement())
+  name  String
+  users User[]
+}
+
+model Team {
+  id    Int    @id @default(autoincrement())
+  name  String
+}
+
+model Order {
+  id        Int      @id @default(autoincrement())
+  client    String
+  address   String
+  status    String
+  createdAt DateTime @default(now())
+}
+
+model Photo {
+  id      Int    @id @default(autoincrement())
+  path    String
+  orderId Int
+}
